@@ -20,13 +20,22 @@ def show():
     el("again").hidden = not game.won
 
 
-@when("click", "#new")
-@when("click", "#again")
-def new_game(event=None):
+def new_game():
     global game
     game = Game(el("level").value)
     el("guess").value = ""
     show()
+
+
+# One handler per button: PyScript can't stack two @when on one function
+@when("click", "#new")
+def click_new(event):
+    new_game()
+
+
+@when("click", "#again")
+def click_again(event):
+    new_game()
 
 
 @when("submit", "#form")
