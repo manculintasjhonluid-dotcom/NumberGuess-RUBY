@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guess the Number</title>
+<link rel="stylesheet" href="https://pyscript.net/releases/2024.11.1/core.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="https://pyscript.net/releases/2024.11.1/core.js"></script>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<main>
+<h1>Guess the Number</h1>
+<p>I picked a whole number from 1 to <span id="max"></span>. Find it.</p>
+<div class="row"><label for="level">Difficulty</label>
+<select id="level"><option value="50">Easy (1 to 50)</option><option value="100" selected>Medium (1 to 100)</option><option value="500">Hard (1 to 500)</option></select>
+<button class="quiet" id="new" disabled>New Game</button></div>
+<div class="track" aria-hidden="true"><span id="bar"></span></div>
+<div class="ends"><span id="lo"></span><span id="hi"></span></div>
+<p id="msg" class="feedback info" role="status">Loading Python, please wait...</p>
+<form id="form" class="row"><label for="guess">Your guess</label><input id="guess" inputmode="numeric" autocomplete="off"><button id="play" disabled>Submit Guess</button></form>
+<button id="again" hidden>Play Again</button>
+<p>Attempts: <strong id="n"></strong></p>
+</main>
+<script src="script.js"></script>
+<script type="py" src="main.py" config='{"files": {"game.py": ""}}'></script>
+</body>
+</html>
